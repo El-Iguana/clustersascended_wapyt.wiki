@@ -6,9 +6,10 @@
 - [Clusters and Maps](Clusters-and-Maps)
 - [Game Settings](Game-Settings)
 - [Mods](Mods)
-- [Backups and Restarts](Backups-and-Restarts)
+- [Backups and Schedules](Backups-and-Schedules)
 - [Players and Console](Players-and-Console)
 - [Updates](Updates)
+- [Files](Files)
 
 **How it works**
 - [Memory and the Start Queue](Memory-and-the-Start-Queue)

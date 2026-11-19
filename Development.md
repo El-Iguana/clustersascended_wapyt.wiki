@@ -26,13 +26,17 @@ tests/                        unit + orchestrator tests, fakes; tests/smoke: Pla
 | `admission` | pure: will a start fit (startup vs running needs, budget, limits) |
 | `memlearn` | running and startup needs from measured runs |
 | `supervisor` | the job queue: lifecycle (one at a time), stop, io lanes; stages, cancel |
-| `lifecycle` | start (stages, retries, measuring), stop, adopt, rollback, update, restore, add map |
+| `lifecycle` | start (stages, retries, measuring), stop, adopt, rollback, update, update a cluster, restore, add and remove a map |
 | `poller` | every 5 s: memory, containers, readiness, runs, players, watchdog, schedules |
 | `spec` | the container definition (POK image, host network, `--restart no`, labels) |
 | `game_settings`, `ark_ini` | ini files written before each start, line by line |
-| `backups`, `scheduler` | world backups, nightly backups, daily restarts |
+| `backups`, `scheduler` | world backups; nightly backups, daily restarts, auto-update |
 | `players`, `console` | sessions, bans, messages; the game log and RCON |
-| `addmap`, `compose_import` | the wizard; importing a compose cluster |
+| `addmap`, `compose_import`, `importer` | the wizard and the every-map-stopped rule; importing a compose cluster |
+| `clusters` | creating and deleting clusters |
+| `files` | the Files tab: browsing, reading, safe edits |
+| `history` | memory readings once a minute, for the charts |
+| `steam` | installed and latest ASA builds |
 
 **Rules**: every start goes through `supervisor.enqueue` (admission at enqueue
 and again in the job); only `lifecycle` starts, stops, creates or removes
@@ -46,7 +50,7 @@ browser never imports the engine.
 uv run pytest -q
 ```
 
-About 160 tests in ~40 s, no network. The orchestrator tests run the real
+About 220 tests in ~70 s, no network. The orchestrator tests run the real
 engine threads against `tests/fakes/podman` (a scriptable fake: starts write
 the "advertising for join" line, faults on demand) and a fake RCON server.
 

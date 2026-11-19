@@ -1,8 +1,9 @@
 # Memory and the Start Queue
 
 An ARK: Survival Ascended map uses 12–20 GiB once running, and more while it
-loads. Two maps on a 31 GiB machine only fit with swap; a third runs it out of
-memory, and the kernel then kills something. Capping each map's memory is no
+loads, sometimes much more (a map holding 17 GiB can peak near 27 GiB while
+loading). Start too many and the machine runs out of memory, and the kernel
+then kills something. Capping each map's memory is no
 answer either: a hard 18 GiB cap killed a map while it loaded. So the app
 decides **before** anything starts.
 
@@ -69,5 +70,19 @@ once every 5 minutes, and holds its autostart until you start it again.
 A map the app owns, with **autostart** on, that exits without being asked is
 started again through the queue. Two crashes or failed starts within 30
 minutes hold it ("Crash loop") until you start it yourself.
+
+## Memory history
+
+![Memory history](images/memory-history.png)
+
+The app records memory once a minute and keeps 14 days. **Memory history**
+(under the dashboard's memory bar) shows every running map stacked, plus
+"Everything else" on the machine, with lines for RAM and the budget. Pick 6
+hours, 24 hours, 7 days or 14 days. Each point is the **highest** reading in
+its stretch of time, so short peaks aren't hidden. Above the RAM line the
+machine is using swap. A gap means the app wasn't running.
+
+Each map's Overview has its own chart, with a line at its running need.
+**Table** shows the numbers instead of the chart.
 
 All the numbers above are adjustable: see [Host Rules](Host-Rules).

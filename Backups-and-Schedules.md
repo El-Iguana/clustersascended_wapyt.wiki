@@ -1,8 +1,12 @@
-# Backups and Restarts
+# Backups and Schedules
 
-![Backups](images/backups.png)
+![Backups and schedules](images/backups.png)
 
-On the cluster's **Backups & restarts** tab.
+On the cluster's **Backups & schedules** tab: three schedules (nightly
+backup, daily restart, auto-update) and every map's backups.
+
+Each schedule has a time, the days it runs, **Save** and **Run now**. Times
+are the machine's local time.
 
 ## Nightly backup
 
@@ -59,3 +63,11 @@ players see a countdown in chat (default 15, 5 and 1 minutes, with your
 message), the world is saved, the map stops and comes back through the start
 queue. A restart missed while the app was not running is skipped; a missed
 backup runs late.
+
+## Auto-update
+
+Off until you switch it on (default **06:00**). When Steam has a newer ARK
+build than one of the cluster's maps, players get a countdown in chat, the
+maps are saved and stopped, each map that is behind is backed up and updated,
+and the maps that were running start again. When every map is up to date it
+does nothing. See [Updates](Updates).

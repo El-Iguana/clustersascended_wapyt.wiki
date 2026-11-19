@@ -31,7 +31,21 @@ Close Podman Desktop (or restart `podman.socket`); the app retries.
 (see [Installing and Running](Installing-and-Running)).
 
 **I need the old setup back for a map.** On its Overview, **Roll back** puts
-its compose container back (if it was adopted from one).
+its compose container back, if it was adopted from one and you haven't
+removed the old compose container yet.
+
+**"Add the map", "Create" or "Import" is greyed out.** Every map on the
+machine, in every cluster, must be stopped first. The page lists what is
+still running and offers **Save and stop every map**.
+
+**My maps are stopped after an update.** "Update all" and "Auto-update" only
+start the maps that were running before. A map that failed to update is
+listed in the job's summary; open its **Log**.
+
+**The game settings page says wild creatures go up to level 120, but I set
+the difficulty offset low.** When **Difficulty** (OverrideOfficialDifficulty)
+is set, wild levels go up to 30 × that value and the offset is ignored. Lower
+Difficulty itself (1.2 gives level 36).
 
 **Where are things?**
 - The app's data: `data/` in the app's folder (database, job logs, ini backups).

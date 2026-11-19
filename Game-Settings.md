@@ -9,8 +9,14 @@ unless its own page changes one.
 
 **Official**, **Casual 3×**, **Boosted 10×**, **Solo / small tribe** fill in
 the sliders. Nothing changes until you press **Save settings**. The bar at
-the top shows how many settings differ from Official and roughly how strong
-wild creatures get; its buttons jump to each group.
+the top shows how many settings differ from Official and the highest level of
+common wild creatures; its buttons jump to each group.
+
+The wild level is 30 × the **Difficulty** setting (OverrideOfficialDifficulty),
+so 5.0 gives level 150. When Difficulty is set, **Difficulty offset** (under
+Advanced) is ignored; it only matters when Difficulty is 0. This follows the
+[ARK wiki's Difficulty page](https://ark.wiki.gg/wiki/Difficulty) and what
+players report from ASA servers.
 
 ## Groups
 

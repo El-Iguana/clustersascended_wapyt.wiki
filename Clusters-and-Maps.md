@@ -2,6 +2,32 @@
 
 ![A cluster](images/cluster-maps.png)
 
+## Every map stopped first
+
+Adding a map, creating a cluster and importing one all need **every map on
+the machine stopped**, in every cluster. Copying or downloading 15 GB of game
+files competes with a running map, and a new map's first start must be the
+only start. These pages show what is still running, with **Save and stop
+every map** (it asks first: players on those maps are disconnected). Their
+buttons stay greyed out until everything is stopped, then turn on by
+themselves.
+
+## Make a new cluster
+
+**New cluster** in the top bar. A name is enough; you can also set players per
+map and a join password. Under **Details**: the admin password (picked for
+you), the ClusterId (made from the name) and the folder its maps, worlds and
+backups go in (`~/asa-clusters/<name>` by default).
+
+**Create and add a map** makes the cluster, with its own ClusterId and
+transfer folder, and opens the add-a-map wizard. Players can travel between
+maps of the same cluster, never to another cluster.
+
+![New cluster](images/new-cluster.png)
+
+A cluster with no maps can be deleted: **Delete this cluster** on its page.
+Only its empty folders are removed.
+
 ## Bring in an existing cluster (Import)
 
 **Import** in the top bar reads a podman-compose file of POK
@@ -12,11 +38,20 @@ compose file is kept. Each map's past "(xx GB Mem)" readings seed its memory
 need. A map whose mod list differs keeps its exact list (ASA cares about mod
 order).
 
+Importing never changes a cluster or map the app already has. Importing the
+same file again only adds maps that are new. A compose file whose ClusterId,
+transfer folder, ports or container names clash with another cluster is
+refused as a whole.
+
 Then, per map, **Adopt** (on its Overview): the app saves and stops it,
 renames the compose container to `<name>.compose-old`, and creates its own.
 **Roll back** puts the compose container back. Once adopted, don't run
 `podman-compose up` for those services any more: it would recreate
 containers behind the app's back.
+
+When you are happy with the app, **Remove old compose container** (on the
+map's Overview) deletes the kept compose container. Its world and game files
+are not touched, but you can no longer roll back.
 
 To bring in the game settings your maps already use, open the cluster's
 **Game settings** tab and press **Bring in current settings**.
@@ -27,16 +62,14 @@ To bring in the game settings your maps already use, open the cluster's
   map, join password, admin password (also used by the app for saving and
   player lists). Under **More**: BattlEye, launch flags, and limits that can
   only be stricter than the host's (maps at once, a memory cap).
-- **Game settings**, **Mods**, **Backups & restarts**: see their pages.
+- **Game settings**, **Mods**, **Backups & schedules**: see their pages.
 
 ## Add a map
 
 ![Add a map](images/add-map.png)
 
-**Add a map** (cluster header or the Maps tab). It only runs with **every
-map on the machine stopped**: copying 15 GB of game files, or downloading
-them, competes with a running map, and the new map's first start must be
-the only start. The wizard offers **Save and stop every map**.
+**Add a map** (cluster header or the Maps tab). Every map on the machine
+must be stopped first (see above).
 
 1. **Pick a map**: the official maps (ones already in the cluster are
    greyed out) or type a mod map's `MAP_NAME` (add its mod on the Mods tab).
@@ -52,6 +85,15 @@ Progress shows in the start queue ("Copying game files: 6.1 of 14.8 GiB").
 The new map gets the cluster's settings, mods and transfer folder, comes last
 in priority, and has autostart off. If anything fails, everything it made is
 removed again.
+
+## Remove a map
+
+On a stopped map's Overview, open **Remove this map**. It takes the map out
+of the app (with its run history, player history and backup list) and removes
+its container. Its world and game files stay on the disk, unless you tick
+**Also delete its world, game files and backups**, which cannot be undone.
+Even then, a folder another map or the cluster's transfer folder uses is never
+deleted.
 
 ## A map's own settings
 

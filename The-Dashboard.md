@@ -10,6 +10,9 @@ everything else on the machine uses (striped), the end of RAM, and the
 reserve. "Committed" is what running and starting maps are counted at.
 See [Memory and the Start Queue](Memory-and-the-Start-Queue).
 
+**Memory history** under the bar opens a chart of memory over time (see
+[Memory and the Start Queue](Memory-and-the-Start-Queue#memory-history)).
+
 ## Start queue
 
 Appears whenever something is starting or waiting. One map at a time, each
@@ -20,9 +23,14 @@ stopped again).
 
 ## A cluster
 
-Its name (opens the cluster), ClusterId and transfer folder, and quick links:
-**Start all** (queues every stopped map, most important first),
-**Add a map**, **Game settings**, **Mods**.
+Each cluster has its own section. Its name (opens the cluster), ClusterId and
+transfer folder, and:
+
+- **Start all**: queues every stopped map, most important first.
+- **Update all**: updates every map that is behind the latest ARK build, then
+  starts the ones that were running again (see [Updates](Updates)). It is
+  highlighted when an update is available.
+- quick links to **Add a map**, **Game settings** and **Mods**.
 
 ## A map's card
 
@@ -41,8 +49,8 @@ Its name (opens the cluster), ClusterId and transfer folder, and quick links:
 - **Restart** and **Stop** (both save the world first).
 - **Details**: map file name, ports, priority, container.
 
-Click a map's name for its page: Overview, Players, Console, Settings,
-Backups.
+Click a map's name for its page: Overview (with its memory chart), Players,
+Console, Settings, Backups, [Files](Files).
 
 ## Banners
 

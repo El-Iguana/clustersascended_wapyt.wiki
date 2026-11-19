@@ -39,6 +39,6 @@ refuses or queues a start that would not fit. See
 
 ## Jobs
 
-Everything that changes a map (start, stop, restart, update, backup,
-restore, adding a map) is a **job**. Jobs have a log (**Jobs** in the top
+Everything that changes a map (start, stop, restart, update, updating a whole
+cluster, backup, restore, adding or removing a map) is a **job**. Jobs have a log (**Jobs** in the top
 bar) and a stage you can follow on the dashboard.
