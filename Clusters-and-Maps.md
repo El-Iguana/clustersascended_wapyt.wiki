@@ -80,8 +80,8 @@ must be stopped first (see above).
    or **download** a fresh one with SteamCMD on its first boot (about 13 GiB;
    a few minutes on a fast connection, longer on a slow one). The first boot
    downloads, loads the map once and stops it; then it starts normally if you
-   asked for that. Copying is faster when you already have a map; downloading
-   is the only choice for a cluster's first map.
+   asked for that. Copying is faster: any map on the machine, in any cluster,
+   can be the source. Downloading is needed only when there is none yet.
 4. **Add it**, optionally starting it when ready.
 
 Progress shows in the start queue ("Copying game files: 6.1 of 14.8 GiB").
