@@ -1,5 +1,9 @@
 # Clusters Ascended
 
+<p align="center">
+  <img src="images/artwork.jpg" alt="Clusters Ascended" width="320">
+</p>
+
 Run your own **ARK: Survival Ascended** cluster at home, from a web page,
 without being a server administrator.
 

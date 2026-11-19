@@ -1,3 +1,5 @@
+<a href="Home"><img src="images/artwork.jpg" alt="" width="140"></a>
+
 **[Clusters Ascended](Home)**
 
 **Using it**
