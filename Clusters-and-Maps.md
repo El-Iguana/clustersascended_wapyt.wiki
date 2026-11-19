@@ -77,8 +77,11 @@ must be stopped first (see above).
    continues your pattern, e.g. OldManGan4). Ports are picked for you: free
    on the machine and unused by any map.
 3. **Game files**: **copy** an existing map's install (fast, no download)
-   or **download** a fresh one with SteamCMD on its first boot (slower; not
-   yet tried against the real image, so copying is the safe choice).
+   or **download** a fresh one with SteamCMD on its first boot (about 13 GiB;
+   a few minutes on a fast connection, longer on a slow one). The first boot
+   downloads, loads the map once and stops it; then it starts normally if you
+   asked for that. Copying is faster when you already have a map; downloading
+   is the only choice for a cluster's first map.
 4. **Add it**, optionally starting it when ready.
 
 Progress shows in the start queue ("Copying game files: 6.1 of 14.8 GiB").
