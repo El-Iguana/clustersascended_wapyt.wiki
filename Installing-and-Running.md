@@ -66,6 +66,25 @@ browser): `~/.local/share/caddy/pki/authorities/local/root.crt`.
 
 The app's unit uses `KillMode=process`: restarting the app never stops a map.
 
+## No sign-in on your home network
+
+If only your own network can reach the app, you can skip the sign-in
+entirely. Add this to `.env` and restart the app
+(`systemctl --user restart clusters-ascended`):
+
+```
+CA_REQUIRE_LOGIN=false
+```
+
+Any browser on your network then opens straight onto the dashboard, and the
+**Sign out** button is gone. "Your network" means local addresses: this
+machine, `192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`, and their IPv6
+equivalents. A browser from anywhere else still gets the sign-in form, so keep
+`CA_ADMIN_PASSWORD` set.
+
+You still open it through Caddy (`https://…:8099`): the app needs HTTPS for
+any browser that isn't on this machine.
+
 ## After a reboot
 
 The app starts, then brings back each map that was running before (with
@@ -79,6 +98,7 @@ The app starts, then brings back each map that was running before (with
 | `CA_ADMIN_PASSWORD` | – | The `admin` sign-in password |
 | `CA_ADMIN_USER` | `admin` | The sign-in name |
 | `CA_LOCAL_LOGIN` | `true` | Sign in without the form on this machine (loopback only) |
+| `CA_REQUIRE_LOGIN` | `true` | `false`: no sign-in for browsers on your local network; Sign out is hidden |
 | `PORT` | `8098` | The app's own port (Caddy forwards to it) |
 | `CA_CANONICAL_ORIGIN` | `http://127.0.0.1:8098` | The address people open; `https://…` turns on HTTPS mode |
 | `CA_ALLOWED_HOSTS` | `127.0.0.1` | Host names it answers to |

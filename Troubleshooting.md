@@ -30,6 +30,11 @@ Close Podman Desktop (or restart `podman.socket`); the app retries.
 **The browser warns about the certificate.** Import Caddy's root certificate
 (see [Installing and Running](Installing-and-Running)).
 
+**It still asks me to sign in, with `CA_REQUIRE_LOGIN=false`.** Restart the
+app after changing `.env`; its log then says "Sign-in is OFF for the local
+network". The form still appears for an address that isn't on your network,
+such as a browser on a VPN or reaching the machine from outside.
+
 **I need the old setup back for a map.** On its Overview, **Roll back** puts
 its compose container back, if it was adopted from one and you haven't
 removed the old compose container yet.
