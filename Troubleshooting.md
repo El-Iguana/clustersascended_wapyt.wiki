@@ -16,7 +16,10 @@ backup).
 **A map won't stop, or its stop has run for ages.** A normal stop waits for
 the save and for ARK to quit (up to the stop grace on [Host Rules](Host-Rules)).
 If the map has frozen, use **Force stop** on its card or Overview: it is killed
-at once, without saving (see [The Dashboard](The-Dashboard#stopping-a-map)).
+at once, without saving, even while the normal stop is still going (see
+[The Dashboard](The-Dashboard#stopping-a-map)). If the Force stop job fails,
+its log says why; the map's container is then beyond what the app can do, and
+restarting Podman (or the machine) is the next step.
 
 **"Crash loop" on a map.** It crashed or failed to start twice in 30 minutes,
 so automatic restarts are paused. Start it yourself (or **Clear hold**) once

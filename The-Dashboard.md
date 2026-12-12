@@ -73,6 +73,11 @@ running, loading or stopping, and on its dashboard card while a stop is under
 way. It:
 
 - happens at once, outside the queue (a stuck stop cannot hold it up);
+- works in the middle of a normal stop too: a map still saving or quitting is
+  killed, not taken for already stopped;
+- makes sure the map is really down: if it is still up a few seconds after
+  the kill, its server process is killed directly, and if even that fails the
+  job says so (it never reports a stop that did not happen);
 - cancels anything waiting for that map, and stops a start that is loading;
 - counts as a stop you asked for: autostart does not treat it as a crash and
   start the map again;
