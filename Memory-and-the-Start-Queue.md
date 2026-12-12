@@ -67,7 +67,7 @@ Only then does the next map start.
 Checks every 5 s. When free RAM + free swap falls under 6 GiB (or memory
 pressure is high) it warns on the dashboard; under 3 GiB for 20 s it saves and
 stops one map (one still loading first, else the least important), at most
-once every 5 minutes, and holds its autostart until you start it again.
+once every 5 minutes, and holds it (it is not brought back automatically) until you start it again.
 
 ## Crashes
 

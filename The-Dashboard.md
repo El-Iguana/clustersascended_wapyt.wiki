@@ -83,7 +83,7 @@ way. It:
   the kill, its server process is killed directly, and if even that fails the
   job says so (it never reports a stop that did not happen);
 - cancels anything waiting for that map, and stops a start that is loading;
-- counts as a stop you asked for: autostart does not treat it as a crash and
+- counts as a stop you asked for: a lineup map is not treated as crashed and
   start the map again;
 - is refused while the map is being updated, restored, added or removed,
   since killing it then could break its game files. Wait for that job, or
