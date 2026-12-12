@@ -40,6 +40,9 @@ transfer folder, and:
 - **Status**: Running, Starting (or its stage), Stopped.
 - **Needs**: its running need and its larger startup need.
 - **Memory**: what it holds now and its peak this run.
+- **Version**: the game version players see in the server list, then Steam's
+  build number, e.g. `101.19 (build 27334769)` (see
+  [Updates](Updates#which-version-a-map-is-on)).
 - **Players**: how many are on (opens the map's Players tab).
 - **Chips**: *autostart*, *update available*, *settings change at next
   start*, *not managed yet* (still on a container the app did not make).

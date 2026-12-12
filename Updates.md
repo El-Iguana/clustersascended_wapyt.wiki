@@ -10,6 +10,22 @@ The app checks Steam for the latest ASA build every 30 minutes. A map behind
 it shows **update available** on its card, and the cluster's **Update all**
 button is highlighted.
 
+## Which version a map is on
+
+Every map card, and a map's Overview, shows its **Version**, for example
+`101.19 (build 27334769)`:
+
+- **101.19** is ARK's own version number, the one players see in the server
+  list and in their game. Players can only join a map on the same version as
+  their game.
+- **build 27334769** is Steam's number for the same release; it is what the
+  app compares with Steam to know a map is behind.
+
+ARK writes its version to the map's log each time the map starts, and the app
+remembers it for that build. So once any map has started on a new build, every
+map on that build shows the version, even one that was updated by copying and
+has not run since. Until then the card shows only the build number.
+
 There are three ways to update:
 
 | | What it updates | Players warned? | Maps afterwards |
