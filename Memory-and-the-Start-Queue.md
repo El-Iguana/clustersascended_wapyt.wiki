@@ -55,6 +55,8 @@ Only then does the next map start.
 - **Cancel**: a waiting start is dropped; **Stop this start** stops a loading
   map again. **Cancel everything waiting** clears the queue.
 - **Start all** on a cluster queues every stopped map, most important first.
+- **Stop all** on a cluster cancels its waiting starts, then saves and stops
+  each running map.
 - **Make room and start** saves and stops the least important map(s) first
   (highest priority number, then fewest players, then most recently started).
 

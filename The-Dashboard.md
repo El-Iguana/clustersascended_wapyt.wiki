@@ -27,6 +27,9 @@ Each cluster has its own section. Its name (opens the cluster), ClusterId and
 transfer folder, and:
 
 - **Start all**: queues every stopped map, most important first.
+- **Stop all** (shown while any of its maps runs): saves and stops every
+  running map, least important first, and cancels starts still waiting in the
+  queue so nothing comes back up afterwards.
 - **Update all**: updates every map that is behind the latest ARK build, then
   starts the ones that were running again (see [Updates](Updates)). It is
   highlighted when an update is available.
@@ -47,10 +50,34 @@ transfer folder, and:
   - **Make room and start**: saves and stops the least important running
     map(s) first.
 - **Restart** and **Stop** (both save the world first).
+- **Force stop**, while a stop is under way: kills the map at once without
+  saving (see [Stopping a map](#stopping-a-map)).
 - **Details**: map file name, ports, priority, container.
 
 Click a map's name for its page: Overview (with its memory chart), Players,
 Console, Settings, Backups, [Files](Files).
+
+## Stopping a map
+
+**Stop** is the normal way: ARK saves the world, is asked to quit, and is
+only forced down once the save is confirmed (or after the stop grace on
+[Host Rules](Host-Rules) if it never confirms). It can take a few minutes.
+
+**Force stop** kills the map straight away, with no save, for a map that has
+frozen or a stop that seems stuck. **Anything since the last autosave is
+lost**, so use Stop first. It is on the map's Overview whenever the map is
+running, loading or stopping, and on its dashboard card while a stop is under
+way. It:
+
+- happens at once, outside the queue (a stuck stop cannot hold it up);
+- cancels anything waiting for that map, and stops a start that is loading;
+- counts as a stop you asked for: autostart does not treat it as a crash and
+  start the map again;
+- is refused while the map is being updated, restored, added or removed,
+  since killing it then could break its game files. Wait for that job, or
+  cancel it.
+
+Each force stop has its own entry under **Jobs**.
 
 ## Banners
 

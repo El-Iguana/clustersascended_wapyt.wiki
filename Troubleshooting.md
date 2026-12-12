@@ -13,6 +13,11 @@ on GameThread" usually means memory pressure; "exited while loading" is
 usually a mod or a broken save (try the map's **Console** and its last
 backup).
 
+**A map won't stop, or its stop has run for ages.** A normal stop waits for
+the save and for ARK to quit (up to the stop grace on [Host Rules](Host-Rules)).
+If the map has frozen, use **Force stop** on its card or Overview: it is killed
+at once, without saving (see [The Dashboard](The-Dashboard#stopping-a-map)).
+
 **"Crash loop" on a map.** It crashed or failed to start twice in 30 minutes,
 so automatic restarts are paused. Start it yourself (or **Clear hold**) once
 you have looked at its log.
