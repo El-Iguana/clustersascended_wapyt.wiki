@@ -54,11 +54,13 @@ Only then does the next map start.
   in all).
 - **Cancel**: a waiting start is dropped; **Stop this start** stops a loading
   map again. **Cancel everything waiting** clears the queue.
-- **Start all** on a cluster queues every stopped map, most important first.
+- **Start lineup** on a cluster queues its stopped [lineup](Clusters-and-Maps#the-lineup)
+  maps, in order; **Start all** queues every stopped map, lineup first.
 - **Stop all** on a cluster cancels its waiting starts, then saves and stops
   each running map.
 - **Make room and start** saves and stops the least important map(s) first
-  (highest priority number, then fewest players, then most recently started).
+  (maps outside the lineup first, then the lineup from the bottom up; then
+  fewest players, then most recently started).
 
 ## The watchdog
 
@@ -69,7 +71,7 @@ once every 5 minutes, and holds its autostart until you start it again.
 
 ## Crashes
 
-A map the app owns, with **autostart** on, that exits without being asked is
+A map the app owns, in its cluster's [lineup](Clusters-and-Maps#the-lineup), that exits without being asked is
 started again through the queue. Two crashes or failed starts within 30
 minutes hold it ("Crash loop") until you start it yourself.
 

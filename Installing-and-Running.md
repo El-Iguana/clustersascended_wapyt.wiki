@@ -87,9 +87,9 @@ any browser that isn't on this machine.
 
 ## After a reboot
 
-The app starts, then brings back each map that was running before (with
-**autostart** on), most important first, one at a time through the
-[start queue](Memory-and-the-Start-Queue).
+The app starts, then brings back each map in its cluster's
+[lineup](Clusters-and-Maps#the-lineup) that was running before, in lineup
+order, one at a time through the [start queue](Memory-and-the-Start-Queue).
 
 ## Settings in `.env`
 

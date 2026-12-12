@@ -26,13 +26,17 @@ stopped again).
 Each cluster has its own section. Its name (opens the cluster), ClusterId and
 transfer folder, and:
 
-- **Start all**: queues every stopped map, most important first.
+- **Start lineup** (when the cluster has a [lineup](Clusters-and-Maps#the-lineup)):
+  queues every stopped lineup map, in lineup order.
+- **Start all**: queues every stopped map, lineup first.
 - **Stop all** (shown while any of its maps runs): saves and stops every
   running map, least important first, and cancels starts still waiting in the
   queue so nothing comes back up afterwards.
 - **Update all**: updates every map that is behind the latest ARK build, then
   starts the ones that were running again (see [Updates](Updates)). It is
   highlighted when an update is available.
+- **Lineup**: opens the cluster's lineup, to choose which maps start
+  automatically and in what order.
 - quick links to **Add a map**, **Game settings** and **Mods**.
 
 ## A map's card
@@ -44,7 +48,7 @@ transfer folder, and:
   build number, e.g. `101.19 (build 27334769)` (see
   [Updates](Updates#which-version-a-map-is-on)).
 - **Players**: how many are on (opens the map's Players tab).
-- **Chips**: *autostart*, *update available*, *settings change at next
+- **Chips**: *lineup #2* (its place in the cluster's lineup), *update available*, *settings change at next
   start*, *not managed yet* (still on a container the app did not make).
 - **Will it fit?** A green line when a start would fit now; otherwise the
   reason, with **Why** (the numbers) and:
@@ -55,7 +59,7 @@ transfer folder, and:
 - **Restart** and **Stop** (both save the world first).
 - **Force stop**, while a stop is under way: kills the map at once without
   saving (see [Stopping a map](#stopping-a-map)).
-- **Details**: map file name, ports, priority, container.
+- **Details**: map file name, ports, place in the lineup, container.
 
 Click a map's name for its page: Overview (with its memory chart), Players,
 Console, Settings, Backups, [Files](Files).

@@ -30,7 +30,7 @@ they fit together.
 | For at least | 20 s | …this long, the watchdog stops a map. |
 | Critical pressure | 40 % | Share of time every task stalled on memory (PSI). |
 | Between actions | 300 s | At most one watchdog stop per this. |
-| Restart after a crash | on | For app-owned maps with autostart on. |
+| Restart after a crash | on | For app-owned maps in their cluster's lineup. |
 
 A cluster can only be stricter: on its **Maps & basics** tab, under **More**,
 "Maps at once" and a memory cap for that cluster.

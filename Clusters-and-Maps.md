@@ -85,8 +85,8 @@ must be stopped first (see above).
 4. **Add it**, optionally starting it when ready.
 
 Progress shows in the start queue ("Copying game files: 6.1 of 14.8 GiB").
-The new map gets the cluster's settings, mods and transfer folder, comes last
-in priority, and has autostart off. If anything fails, everything it made is
+The new map gets the cluster's settings, mods and transfer folder. It is not
+in the cluster's [lineup](#the-lineup), so it starts only when you start it. If anything fails, everything it made is
 removed again.
 
 ## Remove a map
@@ -98,13 +98,55 @@ its container. Its world and game files stay on the disk, unless you tick
 Even then, a folder another map or the cluster's transfer folder uses is never
 deleted.
 
+## The lineup
+
+![A cluster's lineup](images/cluster-lineup.png)
+
+A cluster's **lineup** is its main maps, the ones that should be up, in order
+of importance. Set it on the cluster's **Lineup** tab (or **Lineup** on the
+dashboard), on one board with two lanes:
+
+- **Start automatically (the lineup)**: numbered 1, 2, 3… from the top. #1
+  is the most important.
+- **Start by hand**: maps you only run now and then. They have no number.
+
+Drag a map between the lanes, or up and down. Each drop is saved at once
+("Lineup saved."); you can also use the keyboard (Space to pick a card up,
+the arrow keys to move it, Space to drop it).
+
+What the lineup decides:
+
+- **After a reboot or an app restart**, lineup maps that were running come
+  back, in lineup order, one at a time through the
+  [start queue](Memory-and-the-Start-Queue). A map you stopped on purpose
+  stays stopped.
+- **A lineup map that crashes** is started again (see
+  [Crashes](Memory-and-the-Start-Queue#crashes)). Maps started by hand are not.
+- **When memory runs short**, maps outside the lineup are stopped first, then
+  the lineup from the bottom up.
+- **Start lineup** (on the dashboard) or **Start them now** (on the tab)
+  queues every stopped lineup map, top first.
+
+Above the board, a line adds up what the lineup needs once running, against
+the memory budget and the most maps allowed at once, and warns when they can't
+all run together (the lowest ones would wait for room and give up). With more
+than one cluster it also says how many maps the other clusters' lineups have:
+they all share the same memory.
+
+**"These maps' saved order has gaps or ties from before the lineup."** Maps
+set up before the lineup existed may share a number or skip one. Press **Save
+the order shown** (or drag any card) to number them as the board shows.
+
+Each cluster has its own lineup, so two clusters each have a #1. When memory
+runs short and two maps are equally important, the one with fewer players is
+stopped first.
+
 ## A map's own settings
 
 On a map's **Settings** tab: its name, name in the server list, `MAP_NAME`,
-ports, **priority** (1 = most important; the least important map is stopped
-first to make room), **autostart** (start after a reboot and restart after a
-crash), a fixed memory need if you want one, and anything it does
-differently from the cluster (players, BattlEye, launch flags, passwords,
-mods, game settings).
+ports, a fixed memory need if you want one, and anything it does differently
+from the cluster (players, BattlEye, launch flags, passwords, mods, game
+settings). It also shows the map's place in the [lineup](#the-lineup), with a
+link to change it on the cluster's Lineup tab.
 
 ![A map's settings](images/map-settings.png)
